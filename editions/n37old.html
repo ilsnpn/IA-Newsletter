@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N°37 · IA Riemann d'impossible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .kick{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+  /* une : le texte à gauche, les démonstrations empilées à droite */
+  .cols.cune{grid-template-columns:1.85fr 1fr}
+  .demos{border-top:1px solid var(--line)}
+  .demos a{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:.82rem;line-height:1.4;transition:.15s}
+  .demos a:hover{color:var(--accent)}
+  .demos svg{flex:none;width:16px;height:16px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .cols.cexp{grid-template-columns:1fr 1.25fr}
+  video.film{display:block;width:100%;aspect-ratio:16/9;background:#0d0d0d;border:1px solid var(--line)}
+  img.pic{display:block;max-width:460px;width:100%;border:1px solid var(--line)}
+  @media print{video.film{display:none}}
+  .lab{display:block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:22px}
+  .graphe{margin:18px 0 0;max-width:450px}
+  .graphe svg{display:block;width:100%;height:auto;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+  .graphe figcaption{font-size:.66rem;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+  /* écrans peu hauts : on resserre le texte pour que la fiche du graphe tienne sans ascenseur */
+  @media(min-width:901px) and (min-height:621px) and (max-height:860px){
+    .kick{margin-bottom:12px}
+    .fiche h3{font-size:clamp(1.5rem,2.3vw,1.9rem)}
+    .fiche p{font-size:.95rem;line-height:1.55;margin-top:12px}
+    .fiche .go{margin-top:16px}
+    .graphe{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="topbar">
+    <a class="back" href="../index.html">← Toutes les éditions</a>
+    <a class="mode" href="n37.html" title="Basculer en navigation par fiches, avec les vidéos jouables"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M10.2 9.1 L15.2 12 L10.2 14.9 Z"/></svg>Mode vidéo</a>
+  </div>
+  <h1>IA Riemann d'impossible</h1>
+  <div class="bar"><span class="ed">Édition N°37 · 30 novembre 2026</span><span>Par Nicolas Peytavin</span></div>
+
+  <div class="audio" id="audio" data-src="../audio/n37.mp3">
+    <button class="play" type="button" aria-label="Lire la version audio">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15"/><rect x="13.8" y="4.5" width="4.2" height="15"/></svg>
+    </button>
+    <div class="body">
+      <div class="lab"><span><b>Écouter cette édition</b> · Version audio</span><span class="time" id="a-time">00:00 / 00:00</span></div>
+      <div class="track" id="a-track">
+        <div class="rail"></div>
+        <div class="fill" id="a-fill"></div>
+        <div class="knob" id="a-knob"></div>
+        <input type="range" id="a-range" min="0" max="1000" value="0" step="1" aria-label="Position dans la lecture">
+      </div>
+    </div>
+    <div class="rate" id="a-rate">
+      <button class="rate-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Vitesse de lecture">1,2&times;</button>
+      <ul class="rate-menu" role="listbox" aria-label="Vitesse de lecture">
+        <li role="option" data-rate="1" aria-selected="false">1&times;</li>
+        <li role="option" data-rate="1.2" aria-selected="true">1,2&times;</li>
+        <li role="option" data-rate="1.5" aria-selected="false">1,5&times;</li>
+        <li role="option" data-rate="2" aria-selected="false">2&times;</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols cune">
+    <div class="col">
+      <div class="sect"><h2>À la une</h2><svg viewBox="0 0 24 24"><path d="M12 3.2 L14.5 9.1 L20.8 9.6 L16 13.8 L17.5 20 L12 16.7 L6.5 20 L8 13.8 L3.2 9.6 L9.5 9.1 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DgIeJyCA6es/?dmpr=MXJiMTk2dWoxZmNqdA==" target="_blank" title="Instagram">
+        <span class="kick">Mathématiques · Riemann</span>
+        <div class="hero" style="padding-bottom:10px">L'hypothèse de Riemann tombe, avec Claude</div>
+        <p>Le 20 novembre, Levent Alpöge, mathématicien salarié d'Anthropic, annonce avoir démontré l'hypothèse de Riemann, vieille de 167 ans et l'un des sept problèmes du millénaire, après environ six semaines d'échanges avec Claude. La preuve est écrite en Lean, un langage que la machine vérifie elle-même, et les équipes de Lean et de Mathlib la jugent solide. Reste un détail de taille · aucune version lisible par un humain, et aucune relecture par les pairs pour l'instant.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DgTEWUvxQCV/?dmpr=MWt5cmljaHUxcmRsbA==" target="_blank" title="Instagram">
+        <span class="kick">Anthropic · Install as app</span>
+        <div class="h">Vos créations Claude deviennent des applis</div>
+        <p>Après les artifacts et les nombreuses sorties de la dernière édition, Anthropic frappe encore. Depuis le 24 novembre, une mini-appli créée avec Claude s'installe comme une vraie application, avec son icône et sa fenêtre, sur Mac et Windows. Elle peut utiliser Claude et vos connecteurs, suit les mises à jour de l'artifact et se partage avec d'autres utilisateurs. Ni code à empaqueter, ni clé API. C'est une bêta, ouverte sur toutes les offres.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DgPVdfquZ9S/?avpt=MTZhcGc3aHowNTlxaQ==" target="_blank" title="Instagram">
+        <span class="kick">Thinking Machines · Inkling 2 Mini</span>
+        <div class="h">Petit, local, open, et américain</div>
+        <p>Qu'est-ce qui est petit, local et open ? Inkling 2 Mini, sorti le 20 novembre par Thinking Machines, le labo de Mira Murati. Chose rare, c'est un modèle américain à poids ouverts. Sur 26 milliards de paramètres, seuls 3 à 5 milliards travaillent à chaque mot, et sa boucle fait tourner trois fois les couches du milieu. Il tourne sur un Mac doté d'au moins 32 Go. Face à Qwen 3.8, chouchou des développeurs, il gagne en code agentique, pas partout.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/p/Dfd5GhhgHx7/?img_index=7&amp;lqvp=MW9kZ204ejRkOWJrcQ==" target="_blank" title="Instagram">
+        <span class="kick">Claude · Créations</span>
+        <div class="h">Seize créations bluffantes signées Claude</div>
+        <p>Le compte chatgptricks rassemble seize projets réalisés avec Claude Opus 5.5, bien loin du simple chatbot. Un robot qui crochète les serrures au toucher, un œil en 3D réglable sur 400 paramètres, un outil de CAO maison, un simulateur de la Terre, et même un pont imprimé en 3D qui aurait supporté une soixantaine de kilos. Et depuis le 9 novembre, Fable 5.2 place la barre encore plus haut, à en croire les démos qui inondent les réseaux.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DgP1_cKMV9w/?knvt=YnNzaHZiZTd4NGR6" target="_blank" title="Instagram">
+        <span class="kick">GitHub · Colibri</span>
+        <div class="h">Les géants de l'IA tiennent dans votre PC</div>
+        <p>Colibri, un moteur open source écrit en C par l'Italien Vincenzo Fornaro, fait tourner d'énormes modèles en local avec peu de mémoire. Ces modèles sont faits de nombreux « experts », dont seuls quelques-uns travaillent à chaque mot · Colibri garde l'essentiel en RAM et va chercher le reste sur le SSD, à la demande. Qwen3-Coder tient dans 8 Go, DeepSeek V4 Flash dans 16 Go, sous Windows, Mac ou Linux. Revers de la médaille, sur les plus gros, c'est lent.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DgVfA6oF6ZZ/?evlk=enNubXU0OXAyZ2g5" target="_blank" title="Instagram">
+        <span class="kick">Google Research · Sleep</span>
+        <div class="h">Google apprend aux IA à dormir</div>
+        <p>Comme notre cerveau la nuit, le modèle fait le tri pendant son sommeil. Les chercheurs de Google Research rangent ce qu'il vient d'apprendre dans de nouveaux « experts », sans toucher aux anciens, puis le font s'entraîner sur des exercices qu'il invente lui-même, ses rêves. Le but · apprendre du neuf sans oublier l'ancien, le fameux oubli catastrophique. Publié le 27 octobre, c'est encore de la recherche, avec des résultats annoncés par Google seul.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c3">
+    <div class="col">
+      <div class="sect"><h2>Les News</h2><svg viewBox="0 0 24 24"><path d="M4 5 H17 V19 H4 Z"/><path d="M17 8 H20 V17.5 A1.5 1.5 0 0 1 18.5 19 H4"/><line x1="6.5" y1="8" x2="14.5" y2="8"/><rect x="6.5" y="10.8" width="3.4" height="3.4"/><line x1="12" y1="11.2" x2="14.5" y2="11.2"/><line x1="12" y1="13.6" x2="14.5" y2="13.6"/><line x1="6.5" y1="16.2" x2="14.5" y2="16.2"/></svg></div>
+      <a class="item" href="https://www.youtube.com/shorts/PKrLYWnqhqI" target="_blank" title="YouTube">
+        <span class="kick">Liquid AI · LFM3</span>
+        <div class="h">LFM3, le poids plume qui boxe plus haut</div>
+        <p>Liquid AI a dévoilé fin octobre LFM3, une famille de modèles ultra-compacts. Avec 1,7 milliard de paramètres, il tient dans 1 Go et bat Qwen3.5-9B, cinq fois plus gros, sur l'appel d'outils et le suivi d'instructions, deux briques clés des agents. Qwen garde l'avantage en raisonnement et en code. Son architecture tri-hybride mêle convolutions et deux types d'attention, et la famille se décline en vision, audio et omni. Tout est sur Hugging Face.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.2 L15 12 L10.3 14.9 Z"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/Df4m_SOtOhH/?hvrq=MWRydGY2M3Z5MnY4Mw==" target="_blank" title="Instagram">
+        <span class="kick">Parler à son IA · Relay Q</span>
+        <div class="h">Un stylo pour parler à son IA</div>
+        <p>Note de la rédaction · je vois de plus en plus d'objets pour parler à son IA. Premier exemple, Relay Q, un stylo pensé uniquement pour la voix. On appuie et on parle, on relâche et c'est écrit, deux pressions et c'est envoyé. Livraison annoncée pour janvier 2027. Beaucoup de ces objets passent d'abord par le financement participatif, car l'idée est neuve et il faut sonder le marché. Mais la demande est là.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/p/Dfo0dPcgCad/?gwpx=MTlqbDZkNTVvZ2d1eQ==" target="_blank" title="Instagram">
+        <span class="kick">Parler à son IA · Interface</span>
+        <div class="h">Une bague pour parler à Claude Code</div>
+        <p>Deuxième exemple, Interface, de Natura · une bague avec un bouton et un micro. On appuie et on parle à Claude Code, Codex ou ses autres agents, sans sortir son téléphone. Elle suit aussi le sommeil et le cœur. Lancée le 10 novembre sur Kickstarter, la campagne affichait fin novembre environ 673 000 dollars pour un objectif de 20 000, plus de trente fois la mise. Les exemples que j'avais déjà vus avaient eux aussi explosé leurs objectifs.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DgSpnCcCxBM/?cnvx=MTczeXIzZWkzcnZkbA==" target="_blank" title="Instagram">
+        <span class="kick">Cybersécurité · Bloom</span>
+        <div class="h">Le piratage passe en pilote automatique</div>
+        <p>Le média Bloom pose la question · entre-t-on dans une nouvelle ère du piratage ? L'actualité lui donne du grain à moudre. Le 16 novembre, Google décrit pour la première fois des attaquants qui confient à des agents IA la recherche et l'exploitation des failles, sans humain, et prévoit des attaques entièrement autonomes d'ici six mois. Trois jours plus tôt, le FBI alertait sur ARTEX, un outil d'intrusion piloté par IA, détourné pour percer des réseaux en moins de trois heures.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Bonus Insolite</h2><svg viewBox="0 0 24 24"><path d="M12 3.5 C12.6 8 14.5 10.4 20.5 12 C14.5 13.6 12.6 16 12 20.5 C11.4 16 9.5 13.6 3.5 12 C9.5 10.4 11.4 8 12 3.5 Z"/><path d="M18.8 3.6 C19 5.1 19.7 5.9 21.4 6.4 C19.7 6.9 19 7.7 18.8 9.2 C18.6 7.7 17.9 6.9 16.2 6.4 C17.9 5.9 18.6 5.1 18.8 3.6 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DgIiBLMK_Na/?dmpr=MTUycXQxbngwang2" target="_blank" title="Instagram">
+        <span class="kick">Humour · Open space</span>
+        <div class="h">Celui qui parle à son IA toute la journée</div>
+        <p>Une vidéo humoristique sur ces collègues qui parlent à voix haute à leur IA, pour tout et pour rien, du matin au soir. Je plaide coupable, je suis exactement ce collègue-là. Le compte enchante.martin résume l'ambiance en légende · « mental breakdown imminente ». À ceux qui partagent mon bureau, toutes mes excuses.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DZLXe2JppkE/?evlk=bTI5MGhmcm9wbGU1" target="_blank" title="Instagram">
+        <span class="kick">Humour · Entreprise</span>
+        <div class="h">Le discours IA de toutes les boîtes</div>
+        <p>Une vidéo humoristique qui reprend un discours qu'on connaît par cœur, et qu'on entend en ce moment dans toutes les entreprises. Le compte justcall_io le résume en trois mots, « Every company right now ». Vous reconnaîtrez forcément quelqu'un, peut-être même votre direction. Et si vous ne reconnaissez personne, c'est peut-être vous qui le prononcez.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-row"><span>La Newsletter IA · Nicolas Peytavin</span><a href="../index.html">Toutes les éditions</a></div>
+    <div class="pn"><a href="n36.html">← N°36 · IA Claude à tous les étages</a><span></span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('audio');
+  if(!box) return;
+  var btn   = box.querySelector('.play');
+  var range = document.getElementById('a-range');
+  var fill  = document.getElementById('a-fill');
+  var knob  = document.getElementById('a-knob');
+  var out   = document.getElementById('a-time');
+  var audio = new Audio();
+  var ready = false, seeking = false;
+  var VITESSE_DEFAUT = 1.2, vitesseChoisie = false;
+  audio.playbackRate = VITESSE_DEFAUT;
+
+  function mmss(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function paint(pct){
+    fill.style.width = pct + '%';
+    knob.style.left  = pct + '%';
+  }
+  function refresh(){
+    if(seeking || !ready) return;
+    var d = audio.duration, pct = d ? (audio.currentTime / d) * 100 : 0;
+    paint(pct);
+    range.value = Math.round(pct * 10);
+    out.textContent = mmss(audio.currentTime) + ' / ' + mmss(d);
+  }
+  function offline(){
+    box.classList.remove('on');
+    box.querySelector('.body').innerHTML =
+      '<div class="lab"><span><b>Version audio</b></span></div><div class="na">Bientôt disponible pour cette édition.</div>';
+    btn.disabled = true;
+    btn.style.opacity = '.35';
+    btn.style.cursor = 'default';
+    rbtn.disabled = true;
+    rbtn.style.opacity = '.35';
+    rbtn.style.cursor = 'default';
+    closeRate();
+  }
+
+  audio.preload = 'metadata';
+  audio.addEventListener('loadedmetadata', function(){
+    ready = true;
+    if(!vitesseChoisie) audio.playbackRate = VITESSE_DEFAUT;
+    refresh();
+  });
+  audio.addEventListener('timeupdate', refresh);
+  audio.addEventListener('error', offline);
+  audio.addEventListener('ended', function(){
+    box.classList.remove('on');
+    btn.setAttribute('aria-label', 'Lire la version audio');
+    audio.currentTime = 0;
+    refresh();
+  });
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.play().then(function(){
+        box.classList.add('on');
+        btn.setAttribute('aria-label', 'Mettre en pause');
+      }).catch(offline);
+    } else {
+      audio.pause();
+      box.classList.remove('on');
+      btn.setAttribute('aria-label', 'Lire la version audio');
+    }
+  });
+
+  range.addEventListener('pointerdown', function(){ seeking = true; });
+  range.addEventListener('input', function(){
+    var pct = range.value / 10;
+    paint(pct);
+    if(ready) out.textContent = mmss(audio.duration * pct / 100) + ' / ' + mmss(audio.duration);
+  });
+  range.addEventListener('change', function(){
+    if(ready) audio.currentTime = audio.duration * (range.value / 1000);
+    seeking = false;
+    refresh();
+  });
+
+  var rate = document.getElementById('a-rate');
+  var rbtn = rate.querySelector('.rate-btn');
+  var opts = rate.querySelectorAll('.rate-menu li');
+
+  function closeRate(){
+    rate.classList.remove('open');
+    rbtn.setAttribute('aria-expanded', 'false');
+  }
+  rbtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = rate.classList.toggle('open');
+    rbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(opts, function(li){
+    li.addEventListener('click', function(){
+      var v = parseFloat(li.dataset.rate);
+      audio.playbackRate = v;
+      vitesseChoisie = true;
+      rbtn.innerHTML = li.innerHTML;
+      Array.prototype.forEach.call(opts, function(o){
+        o.setAttribute('aria-selected', o === li ? 'true' : 'false');
+      });
+      closeRate();
+    });
+  });
+  document.addEventListener('click', closeRate);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeRate(); });
+
+  audio.src = box.dataset.src;
+})();
+</script>
+</body>
+</html>
