@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N°38 · IA-t-il un copilote dans l'avion ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .kick{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+  /* une : le texte à gauche, les démonstrations empilées à droite */
+  .cols.cune{grid-template-columns:1.85fr 1fr}
+  .demos{border-top:1px solid var(--line)}
+  .demos a{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:.82rem;line-height:1.4;transition:.15s}
+  .demos a:hover{color:var(--accent)}
+  .demos svg{flex:none;width:16px;height:16px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .cols.cexp{grid-template-columns:1fr 1.25fr}
+  video.film{display:block;width:100%;aspect-ratio:16/9;background:#0d0d0d;border:1px solid var(--line)}
+  img.pic{display:block;max-width:460px;width:100%;border:1px solid var(--line)}
+  @media print{video.film{display:none}}
+  .lab{display:block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:22px}
+  .graphe{margin:18px 0 0;max-width:450px}
+  .graphe svg{display:block;width:100%;height:auto;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+  .graphe figcaption{font-size:.66rem;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+  /* écrans peu hauts : on resserre le texte pour que la fiche du graphe tienne sans ascenseur */
+  @media(min-width:901px) and (min-height:621px) and (max-height:860px){
+    .kick{margin-bottom:12px}
+    .fiche h3{font-size:clamp(1.5rem,2.3vw,1.9rem)}
+    .fiche p{font-size:.95rem;line-height:1.55;margin-top:12px}
+    .fiche .go{margin-top:16px}
+    .graphe{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="topbar">
+    <a class="back" href="../index.html">← Toutes les éditions</a>
+    <a class="mode" href="n38.html" title="Basculer en navigation par fiches, avec les vidéos jouables"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M10.2 9.1 L15.2 12 L10.2 14.9 Z"/></svg>Mode vidéo</a>
+  </div>
+  <h1>IA-t-il un copilote dans l'avion ?</h1>
+  <div class="bar"><span class="ed">Édition N°38 · 9 décembre 2026</span><span>Par Nicolas Peytavin</span></div>
+
+  <div class="audio" id="audio" data-src="../audio/n38.mp3">
+    <button class="play" type="button" aria-label="Lire la version audio">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15"/><rect x="13.8" y="4.5" width="4.2" height="15"/></svg>
+    </button>
+    <div class="body">
+      <div class="lab"><span><b>Écouter cette édition</b> · Version audio</span><span class="time" id="a-time">00:00 / 00:00</span></div>
+      <div class="track" id="a-track">
+        <div class="rail"></div>
+        <div class="fill" id="a-fill"></div>
+        <div class="knob" id="a-knob"></div>
+        <input type="range" id="a-range" min="0" max="1000" value="0" step="1" aria-label="Position dans la lecture">
+      </div>
+    </div>
+    <div class="rate" id="a-rate">
+      <button class="rate-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Vitesse de lecture">1,2&times;</button>
+      <ul class="rate-menu" role="listbox" aria-label="Vitesse de lecture">
+        <li role="option" data-rate="1" aria-selected="false">1&times;</li>
+        <li role="option" data-rate="1.2" aria-selected="true">1,2&times;</li>
+        <li role="option" data-rate="1.5" aria-selected="false">1,5&times;</li>
+        <li role="option" data-rate="2" aria-selected="false">2&times;</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols cune">
+    <div class="col">
+      <div class="sect"><h2>À la une</h2><svg viewBox="0 0 24 24"><path d="M12 3.2 L14.5 9.1 L20.8 9.6 L16 13.8 L17.5 20 L12 16.7 L6.5 20 L8 13.8 L3.2 9.6 L9.5 9.1 Z"/></svg></div>
+      <a class="item" href="https://youtu.be/oulRMU5apxg?is=yslLzqZRto9HcW61" target="_blank" title="YouTube">
+        <span class="kick">Analyse · IA et Stratégie</span>
+        <div class="hero" style="padding-bottom:10px">Copilot est partout, et pourtant il déçoit</div>
+        <p>La rédaction vous recommande cette excellente vidéo pour comprendre simplement pourquoi Copilot reste à la traîne malgré sa présence partout, de Word à Teams. Microsoft revendique plus de 30 millions de licences payées, mais quand des abonnés ont les trois grands assistants sous la main, 8 % seulement choisissent le sien. La thèse est tranchée · la marge de Microsoft est dans son cloud Azure, pas dans Copilot. Trente minutes qui éclairent la brève suivante.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.2 L15 12 L10.3 14.9 Z"/></svg></span></a>
+      <a class="item" href="https://www.clubic.com/actualite-642493-copilot-excel-et-claude-microsoft-a-du-s-appuyer-sur-anthropic-pour-rattraper-le-retard.html" target="_blank" title="Lecture">
+        <span class="kick">Microsoft · Copilot dans Excel</span>
+        <div class="h">Copilot dans Excel, Nadella passe aux aveux</div>
+        <p>Invité du podcast Sources, Satya Nadella le reconnaît · « jusqu'ici, nous n'avions pas de modèles assez bons » pour que Copilot réalise de vrais travaux complexes dans Excel. Un aveu tardif, alors que les entreprises paient leur licence chaque mois depuis novembre 2023, 30 dollars par utilisateur. Le déclic serait venu de Claude, auquel Microsoft a fini par ouvrir Copilot. Souvenez-vous du N°34 · sur notre cas pratique Word, Copilot plafonnait à 6 sur 10, Claude montait à 9.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><path d="M12 5.5 C10 3.8 6 3.6 3.5 5 V19 C6 17.6 10 17.8 12 19.4 C14 17.8 18 17.6 20.5 19 V5 C18 3.6 14 3.8 12 5.5 Z"/><line x1="12" y1="5.5" x2="12" y2="19.4"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/Dgk0cgRB4fN/?bqrl=bG9jOGhyYzB1OGFp" target="_blank" title="Instagram">
+        <span class="kick">Xbox · CLI et Playtest</span>
+        <div class="h">Créez votre jeu avec l'IA, jouez-y sur Xbox</div>
+        <p>Le 2 décembre, Asha Sharma, la patronne d'Xbox, a dévoilé une série de nouveautés pour les créateurs. Parmi elles, un outil en ligne de commande pensé pour les agents IA · on décrit son jeu en langage naturel à Claude Code, qui le développe puis le publie sur Xbox en test privé. On invite ensuite ses amis par mail, jusqu'à 10 000 joueurs sur PC et console, sans passer par la certification. Gratuit, et multijoueur.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DggFl13oL4v/?evlk=MzZyNnJ1c2hweWx6" target="_blank" title="Instagram">
+        <span class="kick">Amazon · Ergo</span>
+        <div class="h">Bezos offre son IA, et vend les serveurs</div>
+        <p>Le 1er décembre, Amazon frappe un gros coup avec Ergo, un modèle à poids ouverts de 1 100 milliards de paramètres, téléchargeable gratuitement, usage commercial compris. Sur certains tests, il rivalise avec Claude Opus 5.5 et GPT-6 Astra. L'astuce · pour le faire tourner, il faut environ 350 000 dollars de matériel. Heureusement, la maison de Jeff Bezos est là pour vous louer l'infrastructure. Stratégie à suivre, reste à voir comment les autres géants vont s'adapter.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DgHvx_roxGX/?cnvx=MWc2MWN1Y3gzb284aw==" target="_blank" title="Instagram">
+        <span class="kick">Google · Gemini 4 Neon</span>
+        <div class="h">Gemini 4 Neon, le milieu de gamme qui talonne Opus</div>
+        <p>À peine sorti, le 18 novembre, Gemini 4 Neon se glisse entre Carbon, le haut de gamme de Google, et Hydrogen, le modèle rapide. Il prend pourtant la tête de l'indice de code agentique d'Artificial Analysis, et plusieurs comparatifs le placent au coude à coude avec Claude Opus 5.5, parfois devant, pour moins cher. Le compte renauddekode tempère · l'avantage tient surtout au tarif fixé par Google. À tester sur vos vraies tâches.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Les News</h2><svg viewBox="0 0 24 24"><path d="M4 5 H17 V19 H4 Z"/><path d="M17 8 H20 V17.5 A1.5 1.5 0 0 1 18.5 19 H4"/><line x1="6.5" y1="8" x2="14.5" y2="8"/><rect x="6.5" y="10.8" width="3.4" height="3.4"/><line x1="12" y1="11.2" x2="14.5" y2="11.2"/><line x1="12" y1="13.6" x2="14.5" y2="13.6"/><line x1="6.5" y1="16.2" x2="14.5" y2="16.2"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/Dgm5bI-gW9U/?avpt=MXVnZzBwcG9uNHR0cQ==" target="_blank" title="Instagram">
+        <span class="kick">Alibaba · Qwen4 35B</span>
+        <div class="h">Qwen4 35B, gratuit et devant GPT</div>
+        <p>Sorti le 4 décembre sous licence Apache 2.0, Qwen4 35B est le premier modèle ouvert de la génération Qwen4. Sur 35 milliards de paramètres, seuls 3 milliards travaillent à chaque mot, de quoi tourner sur un bon PC. Artificial Analysis lui donne 25 à son indice global, un point devant GPT-5.6 Luna, et il hallucine beaucoup moins. Revers de la médaille, il est bavard · près de deux fois plus de texte produit que ses concurrents de même taille.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/Dgf3s6_tUi2/?fqnt=cXM1eHFxdnFoc2h6" target="_blank" title="Instagram">
+        <span class="kick">Nvidia · Nemotron 3 Ultra</span>
+        <div class="h">Nemotron 3 Ultra, l'autre IA offerte</div>
+        <p>Encore une IA gratuite, parce que le vendeur gagne sa vie ailleurs. Nemotron 3 Ultra, le plus gros modèle ouvert de Nvidia, compte 550 milliards de paramètres, dont 55 actifs à chaque mot. Ses poids se téléchargent gratuitement, il est taillé pour les agents qui travaillent longtemps, et il tourne nettement plus vite que les modèles concurrents de même niveau. Le calcul de Nvidia est simple · plus on fait tourner de modèles, plus on achète de cartes graphiques.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DgW2oj4BikQ/?bqrl=MTAwYmN4bmY2emlsbg==" target="_blank" title="Instagram">
+        <span class="kick">Recherche · Jeveration</span>
+        <div class="h">Une image en 78 millisecondes</div>
+        <p>Jeveration, un modèle publié fin novembre par une équipe de chercheurs, génère une image de 512 pixels en une seule passe, en 78 millisecondes sur une carte Nvidia H200. Là où les générateurs classiques affinent leur image en dizaines d'étapes, lui prédit tout d'un coup, en s'appuyant sur un modèle de vision et de langage existant. Il serait 122 fois plus rapide que Janus-Pro. C'est une prépublication, avec des chiffres mesurés par les auteurs eux-mêmes.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reels/Df7MPkXHAwL/" target="_blank" title="Instagram">
+        <span class="kick">Claude Cowork · Record a skill</span>
+        <div class="h">Filmez votre écran, Claude apprend votre travail</div>
+        <p>Dans Cowork, sur l'application Claude pour Mac, on filme son écran en expliquant sa tâche à voix haute, et Claude en tire une compétence qu'il refait ensuite tout seul. Dans la démonstration de johan.agentic, mille factures recopiées depuis un fichier Excel. C'est ouvert aux offres Pro, Max, Ultra et Team. Attention · tout ce qui passe à l'écran est enregistré, mails et documents compris. Relisez la compétence avant de la valider.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Bonus Insolite</h2><svg viewBox="0 0 24 24"><path d="M12 3.5 C12.6 8 14.5 10.4 20.5 12 C14.5 13.6 12.6 16 12 20.5 C11.4 16 9.5 13.6 3.5 12 C9.5 10.4 11.4 8 12 3.5 Z"/><path d="M18.8 3.6 C19 5.1 19.7 5.9 21.4 6.4 C19.7 6.9 19 7.7 18.8 9.2 C18.6 7.7 17.9 6.9 16.2 6.4 C17.9 5.9 18.6 5.1 18.8 3.6 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DgAI2T8NAA-/?hvrq=MTc1OGZkOHNiejl1" target="_blank" title="Instagram">
+        <span class="kick">Humour · Couleur 3</span>
+        <div class="h">Un enterrement, sans IA s'il vous plaît</div>
+        <p>Une petite vidéo humoristique de Couleur 3, la radio jeune de la RTS, sur ces choses qui doivent rester authentiques et ne pas être assistées par IA. Le contexte est frappant · un enterrement, où l'hommage au défunt passe par une chanson générée par IA, et l'assemblée hésite entre les larmes et le malaise. Certaines émotions ne se délèguent pas.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="sect"><h2>Expérimentation</h2><svg viewBox="0 0 24 24"><path d="M9.5 3.5 H14.5"/><path d="M10.5 3.5 V9.5 L4.8 18.6 A1.3 1.3 0 0 0 5.9 20.5 H18.1 A1.3 1.3 0 0 0 19.2 18.6 L13.5 9.5 V3.5"/><line x1="7.4" y1="14.6" x2="16.6" y2="14.6"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DggCfBoogiY/?knvt=MWRhd21xOW83ZGZ0OQ==" target="_blank" title="Instagram">
+        <span class="kick">Expérimentation · Claude Wrapped</span>
+        <div class="h">Votre année avec Claude, façon Wrapped</div>
+        <p>Comme Spotify en fin d'année, Claude a désormais son Wrapped. Le compte roryridgers montre le sien · heures passées avec Claude, nombre de messages, ce que l'année aurait coûté au tarif de l'API, type de travail préféré, et même une « personnalité », Toolsmith dans son cas. Plusieurs versions existent, dont des compétences pour Claude Code qui lisent votre historique en local. Le mien est en lien juste en dessous.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://claude-wrapped.dedale-np.workers.dev" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Voir mon Claude Wrapped</a>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-row"><span>La Newsletter IA · Nicolas Peytavin</span><a href="../index.html">Toutes les éditions</a></div>
+    <div class="pn"><a href="n37.html">← N°37 · IA Riemann d'impossible</a><span></span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('audio');
+  if(!box) return;
+  var btn   = box.querySelector('.play');
+  var range = document.getElementById('a-range');
+  var fill  = document.getElementById('a-fill');
+  var knob  = document.getElementById('a-knob');
+  var out   = document.getElementById('a-time');
+  var audio = new Audio();
+  var ready = false, seeking = false;
+  var VITESSE_DEFAUT = 1.2, vitesseChoisie = false;
+  audio.playbackRate = VITESSE_DEFAUT;
+
+  function mmss(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function paint(pct){
+    fill.style.width = pct + '%';
+    knob.style.left  = pct + '%';
+  }
+  function refresh(){
+    if(seeking || !ready) return;
+    var d = audio.duration, pct = d ? (audio.currentTime / d) * 100 : 0;
+    paint(pct);
+    range.value = Math.round(pct * 10);
+    out.textContent = mmss(audio.currentTime) + ' / ' + mmss(d);
+  }
+  function offline(){
+    box.classList.remove('on');
+    box.querySelector('.body').innerHTML =
+      '<div class="lab"><span><b>Version audio</b></span></div><div class="na">Bientôt disponible pour cette édition.</div>';
+    btn.disabled = true;
+    btn.style.opacity = '.35';
+    btn.style.cursor = 'default';
+    rbtn.disabled = true;
+    rbtn.style.opacity = '.35';
+    rbtn.style.cursor = 'default';
+    closeRate();
+  }
+
+  audio.preload = 'metadata';
+  audio.addEventListener('loadedmetadata', function(){
+    ready = true;
+    if(!vitesseChoisie) audio.playbackRate = VITESSE_DEFAUT;
+    refresh();
+  });
+  audio.addEventListener('timeupdate', refresh);
+  audio.addEventListener('error', offline);
+  audio.addEventListener('ended', function(){
+    box.classList.remove('on');
+    btn.setAttribute('aria-label', 'Lire la version audio');
+    audio.currentTime = 0;
+    refresh();
+  });
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.play().then(function(){
+        box.classList.add('on');
+        btn.setAttribute('aria-label', 'Mettre en pause');
+      }).catch(offline);
+    } else {
+      audio.pause();
+      box.classList.remove('on');
+      btn.setAttribute('aria-label', 'Lire la version audio');
+    }
+  });
+
+  range.addEventListener('pointerdown', function(){ seeking = true; });
+  range.addEventListener('input', function(){
+    var pct = range.value / 10;
+    paint(pct);
+    if(ready) out.textContent = mmss(audio.duration * pct / 100) + ' / ' + mmss(audio.duration);
+  });
+  range.addEventListener('change', function(){
+    if(ready) audio.currentTime = audio.duration * (range.value / 1000);
+    seeking = false;
+    refresh();
+  });
+
+  var rate = document.getElementById('a-rate');
+  var rbtn = rate.querySelector('.rate-btn');
+  var opts = rate.querySelectorAll('.rate-menu li');
+
+  function closeRate(){
+    rate.classList.remove('open');
+    rbtn.setAttribute('aria-expanded', 'false');
+  }
+  rbtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = rate.classList.toggle('open');
+    rbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(opts, function(li){
+    li.addEventListener('click', function(){
+      var v = parseFloat(li.dataset.rate);
+      audio.playbackRate = v;
+      vitesseChoisie = true;
+      rbtn.innerHTML = li.innerHTML;
+      Array.prototype.forEach.call(opts, function(o){
+        o.setAttribute('aria-selected', o === li ? 'true' : 'false');
+      });
+      closeRate();
+    });
+  });
+  document.addEventListener('click', closeRate);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeRate(); });
+
+  audio.src = box.dataset.src;
+})();
+</script>
+</body>
+</html>
