@@ -6,6 +6,16 @@
 >
 > Dernière mise à jour : 9 septembre 2026.
 
+## 0. Consigne pour la prochaine édition (N°39 uniquement)
+Nicolas veut parler dans la N°39 de **l'IA et l'escalade nucléaire**. Il a
+déposé deux sources le 15/12/2026 :
+- `ressources/2611_reducing_nuclear_escalation_in_age_of_ai.pdf`
+- `video/IA_et_Escalade_Nucléaire.mp4`
+
+Les intégrer à l'édition N°39 (texte, et vidéo/ressource si pertinent), puis
+**supprimer cette section 0** une fois la N°39 publiée : la consigne ne vaut pas
+pour les éditions suivantes.
+
 ## 1. Contexte du projet
 Nicolas Peytavin publie une **newsletter sur l'actualité de l'IA**, envoyée par
 mail (sujet type : « N°23 - IA Fable V : le model IA, pas le jeu vidéo »). Le
