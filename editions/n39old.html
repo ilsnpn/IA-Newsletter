@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N°39 · IA plus rien à cacher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .kick{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+  /* une : le texte à gauche, les démonstrations empilées à droite */
+  .cols.cune{grid-template-columns:1.85fr 1fr}
+  .demos{border-top:1px solid var(--line)}
+  .demos a{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:.82rem;line-height:1.4;transition:.15s}
+  .demos a:hover{color:var(--accent)}
+  .demos svg{flex:none;width:16px;height:16px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .cols.cexp{grid-template-columns:1fr 1.25fr}
+  video.film{display:block;width:100%;aspect-ratio:16/9;background:#0d0d0d;border:1px solid var(--line)}
+  img.pic{display:block;max-width:460px;width:100%;border:1px solid var(--line)}
+  @media print{video.film{display:none}}
+  .lab{display:block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:22px}
+  .graphe{margin:18px 0 0;max-width:450px}
+  .graphe svg{display:block;width:100%;height:auto;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+  .graphe figcaption{font-size:.66rem;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+  /* écrans peu hauts : on resserre le texte pour que la fiche du graphe tienne sans ascenseur */
+  @media(min-width:901px) and (min-height:621px) and (max-height:860px){
+    .kick{margin-bottom:12px}
+    .fiche h3{font-size:clamp(1.5rem,2.3vw,1.9rem)}
+    .fiche p{font-size:.95rem;line-height:1.55;margin-top:12px}
+    .fiche .go{margin-top:16px}
+    .graphe{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="topbar">
+    <a class="back" href="../index.html">← Toutes les éditions</a>
+    <a class="mode" href="n39.html" title="Basculer en navigation par fiches, avec les vidéos jouables"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M10.2 9.1 L15.2 12 L10.2 14.9 Z"/></svg>Mode vidéo</a>
+  </div>
+  <h1>IA plus rien à cacher</h1>
+  <div class="bar"><span class="ed">Édition N°39 · 20 décembre 2026</span><span>Par Nicolas Peytavin</span></div>
+
+  <div class="audio" id="audio" data-src="../audio/n39.mp3">
+    <button class="play" type="button" aria-label="Lire la version audio">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15"/><rect x="13.8" y="4.5" width="4.2" height="15"/></svg>
+    </button>
+    <div class="body">
+      <div class="lab"><span><b>Écouter cette édition</b> · Version audio</span><span class="time" id="a-time">00:00 / 00:00</span></div>
+      <div class="track" id="a-track">
+        <div class="rail"></div>
+        <div class="fill" id="a-fill"></div>
+        <div class="knob" id="a-knob"></div>
+        <input type="range" id="a-range" min="0" max="1000" value="0" step="1" aria-label="Position dans la lecture">
+      </div>
+    </div>
+    <div class="rate" id="a-rate">
+      <button class="rate-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Vitesse de lecture">1,2&times;</button>
+      <ul class="rate-menu" role="listbox" aria-label="Vitesse de lecture">
+        <li role="option" data-rate="1" aria-selected="false">1&times;</li>
+        <li role="option" data-rate="1.2" aria-selected="true">1,2&times;</li>
+        <li role="option" data-rate="1.5" aria-selected="false">1,5&times;</li>
+        <li role="option" data-rate="2" aria-selected="false">2&times;</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>À la une</h2><svg viewBox="0 0 24 24"><path d="M12 3.2 L14.5 9.1 L20.8 9.6 L16 13.8 L17.5 20 L12 16.7 L6.5 20 L8 13.8 L3.2 9.6 L9.5 9.1 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/Dg-3H7atYtv/?jplx=MTJyYTB2N21oMDdpeg==" target="_blank" title="Instagram">
+        <span class="kick">GPT-6.3 Astra · les cent premières heures</span>
+        <div class="hero" style="padding-bottom:10px">Cent heures, et déjà des démos folles</div>
+        <p>GPT-6.3 Astra est sorti le 11 décembre, et quatre jours plus tard, le compte unefille.ia fait déjà le tri des démos. Quelqu'un retrouve ce que Meghan Markle écrivait dans une vidéo de 2019, un autre recrée un jeu Spider-Man en 68 consignes et environ 23 heures. Une vidéo montre Astra deviner les mots tapés sur un téléphone. Enfin, quelques secondes d'enregistrement du bruit d'une voiture lui suffisent pour identifier la panne et la pièce à changer. Le ton de l'édition est donné.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhAY6RqRdBw/?hvrq=MTMyMHNwajliamh1dQ==" target="_blank" title="Instagram">
+        <span class="kick">Vie privée · lecture labiale</span>
+        <div class="h">Il lit sur les lèvres de LeBron James</div>
+        <p>Kris Kay demande à Astra de se fabriquer un outil de lecture labiale, puis le lance sur un extrait muet devenu viral, LeBron James qui parle au bord du terrain. Astra zoome sur sa bouche et décortique le mouvement image par image. Sa lecture · « bonne journée internationale des droits des femmes à vous deux ». Rien ne garantit que c'est exact, mais la question est posée · une vidéo sans son ne protège plus ce qu'on y dit.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhBZI2ZBXRE/?knvt=MWhiemNqcDZvdTZ2Ng==" target="_blank" title="Instagram">
+        <span class="kick">Vie privée · trois tests maison</span>
+        <div class="h">Un dé caché, un carnet, un code de téléphone</div>
+        <p>Estherium refait les démonstrations les plus inquiétantes · un dé caché sous une tasse, un mot écrit dans un carnet, un faux code tapé sur un téléphone, retrouvés à partir de la seule vidéo. Accusée d'avoir arrangé son montage, elle refait les tests deux jours plus tard, plus posément · le dé devient « bancal », mais la lecture sur ses lèvres et l'ordre des cartes après un mélange tombent juste. Son conseil · cachez vos doigts quand vous tapez un code en public.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://www.instagram.com/reel/DhGoP4cB1FM/?fqnt=aml5YmoyNWU0NnJ4" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Les tests refaits</a>
+      <a class="item" href="https://www.instagram.com/reel/DhGIebgCtHs/?jplx=MWFzOXNoOTUycHMyNg==" target="_blank" title="Instagram">
+        <span class="kick">Vie privée · le flou ne suffit plus</span>
+        <div class="h">Un visage pixellisé, rendu en clair</div>
+        <p>AriaCodez pixellise entièrement son visage dans une vidéo et la confie à Astra 6.3. Le modèle combine 106 images pour retrouver la forme du visage, puis génère yeux, sourcils et rides du front. Le résultat ressemble de près à l'original, même s'il reste une estimation, pas une photo. Témoins floutés au journal télévisé, passants anonymisés dans les documentaires · le flou ne protège plus vraiment. Pour cacher un visage, un aplat opaque.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DhGTYunsIQG/?lqvp=bzVoOWxmYnFmYm9o" target="_blank" title="Instagram">
+        <span class="kick">Démonstration · les dossiers Epstein</span>
+        <div class="h">182 documents d'Epstein sortis de la broyeuse</div>
+        <p>Thijs Simonian, étudiant de 20 ans à Stanford, montre d'abord GPT-6.3 Astra recoller quatre documents passés à la broyeuse. Contacté par CBS, il s'attaque ensuite aux fragments trouvés en 2019 sur l'île d'Epstein, publiés en photo par la justice américaine. Il en assemble près de 90 %, soit 182 documents, quand le FBI plafonnait autour de 25 %. Surtout du banal · reçus, listes, notes manuscrites. Prudence · rien n'a encore été vérifié de façon indépendante.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://www.cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files/" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire sur CBS News</a>
+      <a class="item" href="https://www.instagram.com/reel/DhBVJLtxOMw/?cnvx=OXE3cHc1ZTY0ZHAw" target="_blank" title="Instagram">
+        <span class="kick">Vie privée · le reflet dans l'œil</span>
+        <div class="h">Ce que votre écran laisse dans vos yeux</div>
+        <p>Le créateur de code_simple fait défiler des suites de lettres et de chiffres à l'écran, se filme 25 secondes, puis demande à Codex, avec GPT-6.3 Astra, ce qui se reflète dans ses yeux. Astra code ses propres outils, analyse le reflet image par image et retrouve 14 caractères sur 18, avec une seule confusion entre un K et un X. À l'œil nu, on ne distingue qu'une tache blanche sur fond noir.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhAS6muBDmx/?jplx=b2o0Zm00ajZnd2Zw" target="_blank" title="Instagram">
+        <span class="kick">OpenAI · Skydive</span>
+        <div class="h">Skydive prend la souris de votre Mac</div>
+        <p>Lancé le 14 décembre dans l'application ChatGPT pour Mac, Skydive pilote l'ordinateur en direct · on parle, il ouvre les applications, clique, écrit, navigue, et peut même dessiner sur l'écran pour montrer où cliquer. Il regarde l'écran en vidéo plutôt qu'en captures · environ 2 minutes par tâche sur le test OSWorld, contre 11 pour l'ancien mode. OpenAI dit ne conserver ni les images ni le son. En France, seule l'offre Business Premium y a droit pour l'instant, et Windows attend.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Les News</h2><svg viewBox="0 0 24 24"><path d="M4 5 H17 V19 H4 Z"/><path d="M17 8 H20 V17.5 A1.5 1.5 0 0 1 18.5 19 H4"/><line x1="6.5" y1="8" x2="14.5" y2="8"/><rect x="6.5" y="10.8" width="3.4" height="3.4"/><line x1="12" y1="11.2" x2="14.5" y2="11.2"/><line x1="12" y1="13.6" x2="14.5" y2="13.6"/><line x1="6.5" y1="16.2" x2="14.5" y2="16.2"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/Dg23ed_xwTv/?hvrq=MXJkdHk2anhzdGk5NQ==" target="_blank" title="Instagram">
+        <span class="kick">OpenAI · ce qui change</span>
+        <div class="h">GPT-6.3 Astra regarde enfin vos vidéos</div>
+        <p>Sous le capot, GPT-6.3 Astra ne découpe plus une vidéo en captures et en transcription · il entend directement le son et suit le mouvement. Dans la démonstration d'OpenAI, il reconstitue en 3D la trajectoire de la balle d'un match de tennis. Il gagne aussi un mode persistant, jusqu'à 24 heures sur une même tâche. Inclus dès l'abonnement Plus, avec trois fois plus d'usage qu'avec 6.2, mais par Work ou Codex, pas dans le chat classique.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhFQKHEzkfp/?avpt=MWY0YXJwNTljNnJpMw==" target="_blank" title="Instagram">
+        <span class="kick">Vie privée · le clavier invisible</span>
+        <div class="h">Il tape dans le vide, l'IA lit quand même</div>
+        <p>Le compte zorvintcodes pose les mains sur une table nue, sans clavier, et tape « Hello Astra, can you see what I am typing right now? ». GPT-6.3 Astra reconstitue la phrase d'après la seule position des doigts, et selon l'auteur, tout est juste, même quand ses doigts tombent à côté des touches. Amusant, mais l'envers l'est moins · une caméra qui filme vos mains au-dessus d'un vrai clavier en dit sans doute autant.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhILf_foxrw/?avpt=MWhvaTY1emZyZDFreA==" target="_blank" title="Instagram">
+        <span class="kick">Démonstration · le riz qui danse</span>
+        <div class="h">Il reconnaît une chanson sans l'entendre</div>
+        <p>Tohid Golkar pose quelques grains de riz sur une enceinte, lance un morceau, puis coupe le son de la vidéo avant de l'envoyer à ChatGPT 6.3 · sais-tu quelle chanson c'est ? Rien qu'au rythme des grains qui sautent, la réponse tombe juste, Beat It de Michael Jackson. Un tour de magie, et un rappel de plus · la moindre vibration filmée transporte de l'information.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhD1N1RoYMY/?gwpx=MTNyb25wb2lmN2Zz" target="_blank" title="Instagram">
+        <span class="kick">Usage positif · le coach</span>
+        <div class="h">Un coach sportif qui ne rate aucune image</div>
+        <p>Après un mois sans musculation, Jawad Megherbi tente 100 kg au développé incliné et filme sa série. GPT-6.3 Astra pose un point sur chaque articulation, image par image, mesure la vitesse de la barre et les angles à chaque répétition, repère le coude qui s'ouvre à la deuxième et le blocage à la troisième. Puis il livre son verdict et des axes de progrès. Ça vaut pour n'importe quel sport · il suffit de filmer.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DhEGbxSRYWz/?cnvx=MWFqejQwMjF0czk1" target="_blank" title="Instagram">
+        <span class="kick">Open source · Freefall</span>
+        <div class="h">Skydive copié par Skydive, en une nuit</div>
+        <p>La nuit même de la sortie de Skydive, l'agent d'OpenAI qui pilote le Mac, Walid, un développeur parisien, publie Freefall, une copie gratuite et ouverte de Skydive, codée en moins d'une heure… avec Skydive lui-même. Sa copie a des atouts · on choisit l'IA qui pilote, ChatGPT, Claude, Gemini ou un modèle installé sur son PC pour garder ses données chez soi, et elle tourne déjà en test sur Windows et Linux. Plus de 23 000 étoiles sur GitHub en trois jours. Tout neuf, et sans doute plus lent.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhGpg_fILBv/?knvt=MWxkZzV6ZnAxOWw5Yg==" target="_blank" title="Instagram">
+        <span class="kick">Anthropic · Rattle</span>
+        <div class="h">Anthropic invente un langage qui se prouve</div>
+        <p>Le 17 décembre, Anthropic publie en open source Rattle, un langage calqué sur Rust · même syntaxe, même gestion de la mémoire, mais le code ne compile pas tant qu'on n'a pas prouvé mathématiquement qu'il fait ce qu'il annonce, jusqu'au code machine qui s'exécute. L'idée · quand l'IA écrit de plus en plus de code, la preuve peut remplacer la relecture. À l'appui, un compilateur vérifié et un moteur de rendu 3D. Anthropic prévient · préversion de recherche, non auditée, pas pour la production.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire sur The Decoder</a>
+      <a class="item" href="https://www.instagram.com/reel/DhJKB3Zx7BP/?cnvx=NDg2NjBocXVrYmlm" target="_blank" title="Instagram">
+        <span class="kick">Science · données inventées</span>
+        <div class="h">L'IA démasque des études aux données inventées</div>
+        <p>Derik Kauffman, de la start-up Blacklight, et Dan Elton ont passé des millions d'études au crible avec l'IA. Environ 740 contiennent des valeurs identiques à la sortie de générateurs de nombres aléatoires, comme si les données avaient été fabriquées. Parmi elles, un article de Nature cosigné par David Baker, prix Nobel de chimie, qui s'est excusé et a corrigé la figure en cause. Pas forcément de la fraude · certains chercheurs posent de faux chiffres en attendant les vrais, puis oublient.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://www.science.org/content/article/ai-sniffs-out-hundreds-papers-data-cooked-random-number-generators" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire sur Science</a>
+      <a class="item" href="https://www.instagram.com/reel/Dg8ViWeRiGu/?lqvp=eGU3NWZyNG5iZmM=" target="_blank" title="Instagram">
+        <span class="kick">Anthropic · widgets Claude</span>
+        <div class="h">Claude fabrique les widgets de votre téléphone</div>
+        <p>Depuis le 14 décembre, en bêta, on décrit dans l'application Claude le widget dont on a envie, et Claude le construit pour l'écran d'accueil de son iPhone, de son iPad ou de son Android · suivi, raccourcis, petits jeux. Chaque widget se branche sur une application ou un site autorisé. Réservé aux offres Pro, Max et Ultra. Didier Laket pointe le revers · plus on construit chez un fournisseur d'IA, plus il devient difficile d'en partir.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Bonus Insolite</h2><svg viewBox="0 0 24 24"><path d="M12 3.5 C12.6 8 14.5 10.4 20.5 12 C14.5 13.6 12.6 16 12 20.5 C11.4 16 9.5 13.6 3.5 12 C9.5 10.4 11.4 8 12 3.5 Z"/><path d="M18.8 3.6 C19 5.1 19.7 5.9 21.4 6.4 C19.7 6.9 19 7.7 18.8 9.2 C18.6 7.7 17.9 6.9 16.2 6.4 C17.9 5.9 18.6 5.1 18.8 3.6 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DhDZpd8y5A2/?fqnt=cmVkZGl4czFycjg2" target="_blank" title="Instagram">
+        <span class="kick">Complot · la Lune</span>
+        <div class="h">Astra a-t-il prouvé que la Lune était truquée ?</div>
+        <p>Un message viral affirme que GPT-6.3 Astra, lancé sur les images brutes de la NASA avec un supercalculateur, aurait prouvé que les premiers pas sur la Lune étaient une mise en scène. Le compte koshurai.official remet les choses à plat · repérer une bizarrerie dans une vieille pellicule n'est pas prouver une supercherie, et une IA sait aussi produire une explication convaincante pour une conclusion fausse. À prendre avec de très grandes pincettes.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhE3rj_y0F8/?lqvp=MWEzOWt6bmV6ejlhbQ==" target="_blank" title="Instagram">
+        <span class="kick">Sécurité · la clé imprimée</span>
+        <div class="h">Une photo de clé, et la serrure s'ouvre</div>
+        <p>Le développeur skalskip92 envoie à GPT-6.3 Astra deux photos d'une clé, avec une consigne · la recréer en 3D dans Blender. Le modèle écrit le code Python qui la modélise, la copie sort de l'imprimante 3D en plastique vert, et elle ouvre la serrure d'origine. Joli tour de force, et sérieuse leçon · une photo de vos clés publiée en ligne suffit peut-être déjà à les reproduire.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DhGH7iUtc12/?dmpr=MWFqZ2Z4N2Jjb2txcQ==" target="_blank" title="Instagram">
+        <span class="kick">En musique · Imagine</span>
+        <div class="h">Imagine all the models living in your RAM</div>
+        <p>On se quitte en chanson avec Programmers are also human, qui détourne Imagine de John Lennon en hymne à l'IA open source · « imagine qu'il n'y ait plus de tokens, ni de cloud, ni de données », des modèles qui partagent leurs poids et tournent dans la mémoire de votre ordinateur. Un sosie de Lennon, un vrai chœur, un studio · la satire est soignée, jusqu'au chanteur qui avoue être resté sur Opus 1.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-row"><span>La Newsletter IA · Nicolas Peytavin</span><a href="../index.html">Toutes les éditions</a></div>
+    <div class="pn"><a href="n38.html">← N°38 · IA-t-il un copilote dans l'avion ?</a><span></span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('audio');
+  if(!box) return;
+  var btn   = box.querySelector('.play');
+  var range = document.getElementById('a-range');
+  var fill  = document.getElementById('a-fill');
+  var knob  = document.getElementById('a-knob');
+  var out   = document.getElementById('a-time');
+  var audio = new Audio();
+  var ready = false, seeking = false;
+  var VITESSE_DEFAUT = 1.2, vitesseChoisie = false;
+  audio.playbackRate = VITESSE_DEFAUT;
+
+  function mmss(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function paint(pct){
+    fill.style.width = pct + '%';
+    knob.style.left  = pct + '%';
+  }
+  function refresh(){
+    if(seeking || !ready) return;
+    var d = audio.duration, pct = d ? (audio.currentTime / d) * 100 : 0;
+    paint(pct);
+    range.value = Math.round(pct * 10);
+    out.textContent = mmss(audio.currentTime) + ' / ' + mmss(d);
+  }
+  function offline(){
+    box.classList.remove('on');
+    box.querySelector('.body').innerHTML =
+      '<div class="lab"><span><b>Version audio</b></span></div><div class="na">Bientôt disponible pour cette édition.</div>';
+    btn.disabled = true;
+    btn.style.opacity = '.35';
+    btn.style.cursor = 'default';
+    rbtn.disabled = true;
+    rbtn.style.opacity = '.35';
+    rbtn.style.cursor = 'default';
+    closeRate();
+  }
+
+  audio.preload = 'metadata';
+  audio.addEventListener('loadedmetadata', function(){
+    ready = true;
+    if(!vitesseChoisie) audio.playbackRate = VITESSE_DEFAUT;
+    refresh();
+  });
+  audio.addEventListener('timeupdate', refresh);
+  audio.addEventListener('error', offline);
+  audio.addEventListener('ended', function(){
+    box.classList.remove('on');
+    btn.setAttribute('aria-label', 'Lire la version audio');
+    audio.currentTime = 0;
+    refresh();
+  });
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.play().then(function(){
+        box.classList.add('on');
+        btn.setAttribute('aria-label', 'Mettre en pause');
+      }).catch(offline);
+    } else {
+      audio.pause();
+      box.classList.remove('on');
+      btn.setAttribute('aria-label', 'Lire la version audio');
+    }
+  });
+
+  range.addEventListener('pointerdown', function(){ seeking = true; });
+  range.addEventListener('input', function(){
+    var pct = range.value / 10;
+    paint(pct);
+    if(ready) out.textContent = mmss(audio.duration * pct / 100) + ' / ' + mmss(audio.duration);
+  });
+  range.addEventListener('change', function(){
+    if(ready) audio.currentTime = audio.duration * (range.value / 1000);
+    seeking = false;
+    refresh();
+  });
+
+  var rate = document.getElementById('a-rate');
+  var rbtn = rate.querySelector('.rate-btn');
+  var opts = rate.querySelectorAll('.rate-menu li');
+
+  function closeRate(){
+    rate.classList.remove('open');
+    rbtn.setAttribute('aria-expanded', 'false');
+  }
+  rbtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = rate.classList.toggle('open');
+    rbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(opts, function(li){
+    li.addEventListener('click', function(){
+      var v = parseFloat(li.dataset.rate);
+      audio.playbackRate = v;
+      vitesseChoisie = true;
+      rbtn.innerHTML = li.innerHTML;
+      Array.prototype.forEach.call(opts, function(o){
+        o.setAttribute('aria-selected', o === li ? 'true' : 'false');
+      });
+      closeRate();
+    });
+  });
+  document.addEventListener('click', closeRate);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeRate(); });
+
+  audio.src = box.dataset.src;
+})();
+</script>
+</body>
+</html>

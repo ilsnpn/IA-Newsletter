@@ -129,6 +129,15 @@ Le test est mécanique et prend quelques secondes par lien. Ouvrir
 - la page affiche « Jouer » et « Regarder sur Instagram » → **cas 2**, relever
   le nom du morceau crédité en haut et le citer dans la carte.
 
+**Depuis décembre 2026**, la page `/embed/` d'Instagram se construit dans le
+navigateur · le HTML brut, récupéré par `curl`, ne contient plus ni la vidéo
+ni le morceau crédité. Il faut faire rendre la page par un vrai navigateur,
+par exemple Edge sans fenêtre :
+`msedge --headless=new --virtual-time-budget=15000 --dump-dom URL`, puis
+chercher dans le résultat « Audio d'origine » (cas 1), « Regarder sur
+Instagram » précédé du nom du morceau (cas 2), ou « Le lien vers cette photo
+ou cette vidéo peut être brisé » (publication refusée hors de l'application).
+
 Pour YouTube, ouvrir `https://www.youtube.com/embed/ID`. Si la page renvoie
 **erreur 153**, la chaîne a désactivé l'intégration : cas 5. La vignette reste
 récupérable sur `https://i.ytimg.com/vi/ID/maxresdefault.jpg`, en 1280×720,
