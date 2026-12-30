@@ -1,6 +1,6 @@
 # La Newsletter IA
 
-Mini-site statique qui archive 39 éditions d'une newsletter consacrée à
+Mini-site statique qui archive 40 éditions d'une newsletter consacrée à
 l'actualité de l'intelligence artificielle. Il est servi directement depuis
 la racine, sans build ni dépendance.
 
@@ -8,7 +8,9 @@ la racine, sans build ni dépendance.
 
 - `index.html` : vitrine des couvertures.
 - `index-old.html` : sommaire en liste.
-- `editions/` : pages HTML des éditions et couvertures SVG.
+- `editions/2025/`, `editions/2026/`, `editions/2027/` : pages HTML et
+  couvertures des éditions, rangées par année de parution. Les gabarits
+  `n00*.html` restent à la racine de `editions/`.
 - `audio/` et `img/` : ressources utilisées par les éditions.
 - `outils/` : scripts Python de génération.
 - `newsletters/` : archives Markdown de travail.

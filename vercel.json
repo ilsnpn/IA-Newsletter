@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/editions/:page(n(?:[1-9]|10)(?:old|_Jaquette)?\\.(?:html|svg|png))",
+      "destination": "/editions/2025/:page",
+      "permanent": false
+    },
+    {
+      "source": "/editions/:page(n(?:1[1-9]|[23][0-9]|40)(?:old|_Jaquette|_export)?\\.(?:html|svg|png))",
+      "destination": "/editions/2026/:page",
+      "permanent": false
+    }
+  ]
+}

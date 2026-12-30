@@ -28,7 +28,7 @@ SORTIE   = os.path.join(RACINE, "index.html")
 
 # Numéro, date affichée sous la vignette, de la plus récente à la plus ancienne.
 EDS = [
- (39,"20.12.2026"),(38,"09.12.2026"),(37,"30.11.2026"),(36,"19.11.2026"),(35,"09.11.2026"),(34,"30.10.2026"),(33,"20.10.2026"),(32,"10.10.2026"),(31,"30.09.2026"),(30,"22.09.2026"),(29,"08.09.2026"),(28,"31.08.2026"),(27,"17.08.2026"),(26,"03.08.2026"),
+ (40,"30.12.2026"),(39,"20.12.2026"),(38,"09.12.2026"),(37,"30.11.2026"),(36,"19.11.2026"),(35,"09.11.2026"),(34,"30.10.2026"),(33,"20.10.2026"),(32,"10.10.2026"),(31,"30.09.2026"),(30,"22.09.2026"),(29,"08.09.2026"),(28,"31.08.2026"),(27,"17.08.2026"),(26,"03.08.2026"),
  (25,"20.07.2026"),(24,"04.07.2026"),(23,"23.06.2026"),(22,"08.06.2026"),
  (21,"26.05.2026"),(20,"11.05.2026"),(19,"27.04.2026"),(18,"13.04.2026"),
  (17,"09.04.2026"),(16,"13.03.2026"),(15,"02.03.2026"),(14,"16.02.2026"),
@@ -38,9 +38,13 @@ EDS = [
  ( 1,"29.07.2025"),
 ]
 
-def integre(n):
+def annee(d):
+    """Dossier de l'édition, tiré de sa date : editions/2026/n40.html."""
+    return d[-4:]
+
+def integre(n, d):
     """Lit une jaquette et la prépare pour l'intégration dans la page."""
-    src = open(os.path.join(EDITIONS, "n%d_Jaquette.svg" % n), encoding="utf-8").read()
+    src = open(os.path.join(EDITIONS, annee(d), "n%d_Jaquette.svg" % n), encoding="utf-8").read()
     src = re.sub(r"<\?xml.*?\?>", "", src, flags=re.S)          # déclaration XML
     src = re.sub(r"<style>.*?</style>", "", src, flags=re.S)     # styles internes
     src = re.sub(r"<!--.*?-->", "", src, flags=re.S)             # commentaires
@@ -48,7 +52,7 @@ def integre(n):
     src = src.replace("<svg ", '<svg class="jaq" ', 1)
     return re.sub(r"\n{2,}", "\n", src).strip()
 
-CARTE = '''    <li><a class="card" href="editions/n{n}.html">
+CARTE = '''    <li><a class="card" href="editions/{a}/n{n}.html">
       <span class="frame">{svg}<span class="hit"></span></span>
       <span class="leg"><span class="no">N°{n}</span><span class="d">{d}</span></span>
     </a></li>'''
@@ -138,7 +142,7 @@ body{{background:#FCFAF5}}
 </html>
 '''
 
-cartes = "\n".join(CARTE.format(n=n, d=d, svg=integre(n)) for n, d in EDS)
+cartes = "\n".join(CARTE.format(n=n, d=d, a=annee(d), svg=integre(n, d)) for n, d in EDS)
 open(SORTIE, "w", encoding="utf-8").write(
     PAGE.format(cartes=cartes, total=len(EDS)))
 print("index.html reconstruit ·", len(EDS), "couvertures intégrées ·",

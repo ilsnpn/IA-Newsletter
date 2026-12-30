@@ -22,16 +22,16 @@ EDITIONS = os.path.join(RACINE, "editions")
 TAILLE_PIED = 15      # était 12 : trop discret une fois la jaquette en vignette
 CHASSE      = ".22em" # l'interlettrage se resserre quand le corps grandit
 
-def compte(n):
+def compte(n, dossier):
     """Nombre de vidéos et de lectures dans la page de l'édition.
 
     On lit en priorité la version « journal » (nXXold.html) quand elle
     existe : en mode vidéo, les lecteurs sont intégrés et les icônes de
     source disparaissent, il n'y aurait plus rien à compter.
     """
-    p = os.path.join(EDITIONS, "n%dold.html" % n)
+    p = os.path.join(dossier, "n%dold.html" % n)
     if not os.path.exists(p):
-        p = os.path.join(EDITIONS, "n%d.html" % n)
+        p = os.path.join(dossier, "n%d.html" % n)
     if not os.path.exists(p):
         return 0, 0
     t = re.findall(r'title="(Instagram|YouTube|Lecture)"',
@@ -54,7 +54,7 @@ COMMENTAIRE = """<!-- Ce que contient l'édition, en face de la signature. Les l
      Bloc régénéré par outils/maj-pied-jaquettes.py -->"""
 
 modifs = 0
-for f in sorted(glob.glob(os.path.join(EDITIONS, "n[0-9]*_Jaquette.svg")),
+for f in sorted(glob.glob(os.path.join(EDITIONS, "20*", "n[0-9]*_Jaquette.svg")),
                 key=lambda x: int(re.findall(r"n(\d+)_", x)[0])):
     n = int(re.findall(r"n(\d+)_", f)[0])
     s = open(f, encoding="utf-8").read()
@@ -70,7 +70,7 @@ for f in sorted(glob.glob(os.path.join(EDITIONS, "n[0-9]*_Jaquette.svg")),
                r"\g<1>%d\g<2>" % (TAILLE_PIED - 1), s)
 
     # 3. compteur de sources à gauche
-    v, l = compte(n)
+    v, l = compte(n, os.path.dirname(f))
     txt = libelle(v, l)
     if txt:
         bloc = ('%s\n<text class="sans caps mut" x="80" y="1276" font-size="%d" '

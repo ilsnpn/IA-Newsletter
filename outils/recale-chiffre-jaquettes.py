@@ -27,7 +27,7 @@ SOUS_LIGNE = 78    # distance ligne de base du chiffre -> ligne de base légende
 PLAFOND    = 968   # la légende ne descend jamais sous cette valeur (filet à 1006)
 
 faits = []
-for f in sorted(glob.glob("editions/n*_Jaquette.svg"),
+for f in sorted(glob.glob("editions/20*/n*_Jaquette.svg"),
                 key=lambda x: int(re.findall(r"n(\d+)_", x)[0])):
     n = int(re.findall(r"n(\d+)_", f)[0])
     s = open(f, encoding="utf-8").read()

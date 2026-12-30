@@ -59,9 +59,10 @@ module.exports = async (req, res) => {
   try {
     const json = JSON.parse(brut.slice(brut.indexOf("{"), brut.lastIndexOf("}") + 1));
     const titres = Object.fromEntries(corpus.map(e => [e.n, e.titre]));
+    const urls = Object.fromEntries(corpus.map(e => [e.n, e.url]));
     const resultats = (json.resultats || [])
       .filter(x => titres[x.n])
-      .map(x => ({ n: x.n, url: `editions/n${x.n}.html`, titre: titres[x.n], pourquoi: x.pourquoi }));
+      .map(x => ({ n: x.n, url: urls[x.n], titre: titres[x.n], pourquoi: x.pourquoi }));
     res.status(200).json({ resultats });
   } catch {
     res.status(502).json({ erreur: "Réponse illisible, reformulez votre recherche." });

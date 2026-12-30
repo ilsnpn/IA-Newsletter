@@ -4,7 +4,7 @@ Construit api/corpus.json : le texte brut de chaque édition, lu par la
 recherche IA (api/recherche.js). À relancer après chaque nouvelle édition :
     python3 outils/build-corpus.py
 """
-import os, re, json, html
+import os, re, glob, json, html
 
 RACINE   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EDITIONS = os.path.join(RACINE, "editions")
@@ -19,12 +19,13 @@ def texte(chemin):
     return (html.unescape(titre.group(1)).strip() if titre else ""), corps
 
 eds = []
-for f in os.listdir(EDITIONS):
-    m = re.fullmatch(r"n(\d+)\.html", f)
+for chemin in glob.glob(os.path.join(EDITIONS, "20*", "n*.html")):   # un dossier par année
+    m = re.fullmatch(r"n(\d+)\.html", os.path.basename(chemin))
     if not m:
         continue
-    t, c = texte(os.path.join(EDITIONS, f))
-    eds.append({"n": int(m.group(1)), "url": "editions/" + f, "titre": t, "texte": c})
+    t, c = texte(chemin)
+    url = os.path.relpath(chemin, RACINE).replace(os.sep, "/")
+    eds.append({"n": int(m.group(1)), "url": url, "titre": t, "texte": c})
 eds.sort(key=lambda e: e["n"])
 
 os.makedirs(os.path.dirname(SORTIE), exist_ok=True)

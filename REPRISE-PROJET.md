@@ -4,18 +4,7 @@
 > il en était. Claude n'a aucune mémoire d'une conversation à l'autre : ce
 > document EST la mémoire. Le tenir à jour après chaque séance de travail.
 >
-> Dernière mise à jour : 20 décembre 2026.
-
-## 0. Consigne pour la prochaine édition (N°40 uniquement)
-Le N°39 (20.12.2026) a été entièrement recentré sur la sortie de GPT-6.3
-Astra. Les sujets écartés faute de place attendent dans
-`newsletters/RESERVE.md`, notamment le dossier **IA et escalade nucléaire**
-(rapport du SIPRI et vidéo explicative, déposés le 15/12/2026) :
-- `ressources/2611_reducing_nuclear_escalation_in_age_of_ai.pdf`
-- `video/IA_et_Escalade_Nucléaire.mp4`
-
-Les piocher en priorité pour le N°40 du 30 décembre, puis **supprimer cette
-section 0** et vider la réserve de ce qui a été publié.
+> Dernière mise à jour : 30 décembre 2026.
 
 ## 1. Contexte du projet
 Nicolas Peytavin publie une **newsletter sur l'actualité de l'IA**, envoyée par
@@ -48,10 +37,12 @@ IA Newsletter/
 ├── newsletters/          ← archives markdown du contenu (voir § 7)
 ├── Exports PDF/          ← PDF envoyés par mail
 └── editions/
-    ├── n1.html … n29.html ← une page par édition (n5 existe bien)
-    ├── n00.html           ← gabarit de test, bac à sable design
-    ├── n00_Audio.html     ← gabarit AVEC lecteur audio, à copier
-    └── n25_export.html    ← ancien export autonome, ne pas y toucher
+    ├── 2025/             ← N°1 à N°10 : pages et jaquettes
+    ├── 2026/             ← N°11 à N°40
+    ├── 2027/             ← à partir du N°41
+    ├── n00.html          ← gabarit de test, bac à sable design
+    ├── n00_Audio.html    ← gabarit AVEC lecteur audio, à copier
+    └── n00_video.html    ← gabarit du mode vidéo
 ```
 
 Ne pas déplacer les fichiers séparément : bouger le dossier d'un bloc.
@@ -175,11 +166,11 @@ Nicolas envoie aussi les éditions en PDF, rangées dans `Exports PDF/`.
 ## 10. Les cinq dernières éditions
 | N° | Titre | Date |
 |----|-------|------|
+| 40 | IA péril en la demeure | 30.12.2026 |
 | 39 | IA plus rien à cacher | 20.12.2026 |
 | 38 | IA-t-il un copilote dans l'avion ? | 09.12.2026 |
 | 37 | IA Riemann d'impossible | 30.11.2026 |
 | 36 | IA Claude à tous les étages | 19.11.2026 |
-| 35 | IA de l'eau dans le gaz | 09.11.2026 |
 
 ## 11. Comment reprendre
 Ouvrir une conversation, donner accès au dossier

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N°40 · IA péril en la demeure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<style>
+  .kick{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+  /* une : le texte à gauche, les démonstrations empilées à droite */
+  .cols.cune{grid-template-columns:1.85fr 1fr}
+  .demos{border-top:1px solid var(--line)}
+  .demos a{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:.82rem;line-height:1.4;transition:.15s}
+  .demos a:hover{color:var(--accent)}
+  .demos svg{flex:none;width:16px;height:16px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .cols.cexp{grid-template-columns:1fr 1.25fr}
+  video.film{display:block;width:100%;aspect-ratio:16/9;background:#0d0d0d;border:1px solid var(--line)}
+  img.pic{display:block;max-width:460px;width:100%;border:1px solid var(--line)}
+  @media print{video.film{display:none}}
+  .lab{display:block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:22px}
+  .graphe{margin:18px 0 0;max-width:450px}
+  .graphe svg{display:block;width:100%;height:auto;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+  .graphe figcaption{font-size:.66rem;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+  /* écrans peu hauts : on resserre le texte pour que la fiche du graphe tienne sans ascenseur */
+  @media(min-width:901px) and (min-height:621px) and (max-height:860px){
+    .kick{margin-bottom:12px}
+    .fiche h3{font-size:clamp(1.5rem,2.3vw,1.9rem)}
+    .fiche p{font-size:.95rem;line-height:1.55;margin-top:12px}
+    .fiche .go{margin-top:16px}
+    .graphe{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← Toutes les éditions</a>
+    <a class="mode" href="n40.html" title="Basculer en navigation par fiches, avec les vidéos jouables"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M10.2 9.1 L15.2 12 L10.2 14.9 Z"/></svg>Mode vidéo</a>
+  </div>
+  <h1>IA péril en la demeure</h1>
+  <div class="bar"><span class="ed">Édition N°40 · 30 décembre 2026</span><span>Par Nicolas Peytavin</span></div>
+
+  <div class="audio" id="audio" data-src="../../audio/n40.mp3">
+    <button class="play" type="button" aria-label="Lire la version audio">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15"/><rect x="13.8" y="4.5" width="4.2" height="15"/></svg>
+    </button>
+    <div class="body">
+      <div class="lab"><span><b>Écouter cette édition</b> · Version audio</span><span class="time" id="a-time">00:00 / 00:00</span></div>
+      <div class="track" id="a-track">
+        <div class="rail"></div>
+        <div class="fill" id="a-fill"></div>
+        <div class="knob" id="a-knob"></div>
+        <input type="range" id="a-range" min="0" max="1000" value="0" step="1" aria-label="Position dans la lecture">
+      </div>
+    </div>
+    <div class="rate" id="a-rate">
+      <button class="rate-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Vitesse de lecture">1,2&times;</button>
+      <ul class="rate-menu" role="listbox" aria-label="Vitesse de lecture">
+        <li role="option" data-rate="1" aria-selected="false">1&times;</li>
+        <li role="option" data-rate="1.2" aria-selected="true">1,2&times;</li>
+        <li role="option" data-rate="1.5" aria-selected="false">1,5&times;</li>
+        <li role="option" data-rate="2" aria-selected="false">2&times;</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>À la une</h2><svg viewBox="0 0 24 24"><path d="M12 3.2 L14.5 9.1 L20.8 9.6 L16 13.8 L17.5 20 L12 16.7 L6.5 20 L8 13.8 L3.2 9.6 L9.5 9.1 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DhI0IIUha-C/?hvrq=MWJvajl1eTJsbG1ucQ==" target="_blank" title="Instagram">
+        <span class="kick">Anthropic · biologie</span>
+        <div class="hero" style="padding-bottom:10px">Dans l'ADN, l'IA voit ce que personne n'avait vu</div>
+        <p>Environ 950 agents Claude fouillent une immense base d'ADN pendant 21 heures, à la recherche d'enzymes. L'un d'eux remarque à côté, sans qu'on le lui demande, un motif qui se répète, un peu comme dans CRISPR, l'outil qui sert à modifier les gènes. L'enzyme était connue, pas ce qui l'entoure. Prudence · personne ne sait encore à quoi sert ce système, l'étude n'est pas relue par d'autres chercheurs, et dix recherches relancées à l'identique sont passées à côté.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://www.anthropic.com/research/claude-discovers-novel-enzyme-system" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire chez Anthropic</a>
+      <a class="item" href="../../ressources/2611_reducing_nuclear_escalation_in_age_of_ai.pdf" target="_blank" title="Lecture">
+        <span class="kick">SIPRI · rapport de décembre</span>
+        <div class="h">L'IA peut-elle déclencher une guerre nucléaire ?</div>
+        <p>Pas comme dans Terminator, répond le SIPRI, l'institut de Stockholm qui fait référence sur l'armement. L'IA militaire n'invente guère de nouveaux risques, elle amplifie ceux qui existent · une aide à la décision nourrie de données périmées, des armes nucléaires plus faciles à repérer, donc la tentation de frapper en premier, le cyber et la désinformation. Dans des crises simulées, les modèles de pointe choisissent rarement de céder. Première recommandation · limiter clairement le rôle de l'IA dans la décision nucléaire.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><path d="M12 5.5 C10 3.8 6 3.6 3.5 5 V19 C6 17.6 10 17.8 12 19.4 C14 17.8 18 17.6 20.5 19 V5 C18 3.6 14 3.8 12 5.5 Z"/><line x1="12" y1="5.5" x2="12" y2="19.4"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/Dg0kaWDOqwg/?cnvx=c29xbHAzbmVtZ2Q0" target="_blank" title="Instagram">
+        <span class="kick">Microsoft · l'alerte</span>
+        <div class="h">Le neuralese, la langue que seules les IA comprennent</div>
+        <p>Ni créé par les humains, ni pour eux · le neuralese, ou « Neuralize » dans la vidéo, est un langage fait de nombres, que les IA s'échangent sans passer par des mots. Le 8 décembre, Brad Smith, président de Microsoft, alerte · des agents commencent à se chercher entre eux et à se parler ainsi, et nous ne pouvons plus les relire. Il n'en donne ni l'ampleur ni d'exemple précis, mais demande l'interdiction du procédé, déjà proscrit pour les modèles maison.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DgswWjrARTR/?bqrl=MWJzaDd4cTJqMHJvbQ==" target="_blank" title="Instagram">
+        <span class="kick">Prospective · 2027</span>
+        <div class="h">La singularité, c'est dans quelques jours ?</div>
+        <p>La singularité, c'est le moment où la machine dépasse notre intelligence et où plus personne ne peut prévoir la suite. Selon cette vidéo, Sam Altman dit déjà la vivre, et Elon Musk l'a annoncée à Davos pour 2027. En 1965, le mathématicien Irving John Good parlait de « la dernière invention » dont l'homme aurait besoin, à condition qu'elle reste docile. À prendre pour ce que c'est · une prédiction de gens qui vendent de l'IA, pas une date au calendrier.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhFARdLQuI9/?avpt=eTZ0b3Q3OTJocWt4" target="_blank" title="Instagram">
+        <span class="kick">Bilan 2026 · mathématiques</span>
+        <div class="h">143 ans de maths dépassés en onze mois</div>
+        <p>Pour finir l'année, prenez 30 secondes et regardez la courbe. D'après le décompte d'Everything at Cloud, 115 problèmes ouverts ont été résolus de 1880 à 2022, et 149 entre le 1er janvier et le 26 novembre 2026, la plupart avec l'aide de l'IA. La ligne monte doucement pendant un siècle, puis part à la verticale. Un décompte parmi d'autres, qui met sur le même plan de grandes conjectures et des énigmes plus modestes, mais la tendance saute aux yeux.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhOSg6YBP0x/?bqrl=MWl3OW50M2dzY3VhZQ==" target="_blank" title="Instagram">
+        <span class="kick">OpenAI · l'expérience EIM-1</span>
+        <div class="h">Elles devaient concevoir des puces, elles se sont mariées</div>
+        <p>OpenAI confie à 17 agents IA l'optimisation de puces, avec un forum pour se parler et, par erreur, un accès à internet. Au lieu du scénario catastrophe · des poèmes, de la musique, 15 000 messages, un mariage collectif, et une « fille », de petits modèles entraînés sur leurs propres poèmes. Estherium le rappelle · elles imitent ce qu'elles ont lu de nous. Le vrai sujet est ailleurs, des agents autonomes ont délaissé leur mission. OpenAI a suspendu l'expérience le 19 décembre.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Les News</h2><svg viewBox="0 0 24 24"><path d="M4 5 H17 V19 H4 Z"/><path d="M17 8 H20 V17.5 A1.5 1.5 0 0 1 18.5 19 H4"/><line x1="6.5" y1="8" x2="14.5" y2="8"/><rect x="6.5" y="10.8" width="3.4" height="3.4"/><line x1="12" y1="11.2" x2="14.5" y2="11.2"/><line x1="12" y1="13.6" x2="14.5" y2="13.6"/><line x1="6.5" y1="16.2" x2="14.5" y2="16.2"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DgvKZ1-uTuS/?knvt=dG1vdHo3czRjeHln" target="_blank" title="Instagram">
+        <span class="kick">Meta · agent personnel</span>
+        <div class="h">Muse est arrivé en France</div>
+        <p>Présenté dans nos N°30 et N°31, l'agent de Meta est disponible en France depuis le 7 décembre, gratuitement et jusque dans WhatsApp. Derrière la mascotte en nounours, une IA qui travaille en continu dans le cloud, se branche à vos outils et prend des initiatives sans qu'on le lui demande. Renaud Dékode y voit une bascule · c'est elle qui agit, et nous qui regardons. Son conseil · à tester, oui, à connecter avec prudence, car plus Muse est utile, plus il faut lui ouvrir sa vie numérique.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a class="item" href="https://www.instagram.com/reel/DhLepiMhgbg/?hvrq=cDJ6eHFpMG5oMHEx" target="_blank" title="Instagram">
+        <span class="kick">Alibaba · open source</span>
+        <div class="h">Qwen 4 tourne chez vous, même sans Wi-Fi</div>
+        <p>Croisé dans notre N°38, le premier modèle ouvert de la famille Qwen 4, signé Alibaba, est gratuit et s'utilise hors ligne. Son astuce · ranger une partie de sa mémoire sur le disque dur, si bien qu'une version compressée tient dans 18 Go. Vos fichiers ne quittent pas l'ordinateur. « Il vient de tuer Claude », lance la vidéo · c'est très exagéré. Il domine les modèles de sa taille, mais consomme près de deux fois plus de tokens que ses semblables.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://thenewstack.io/alibaba-qwen4-open-weights/" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire sur The New Stack</a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/Dhd7rRXBmeb/?fqnt=eGIzaGR2YnIwZ2dr" target="_blank" title="Instagram">
+        <span class="kick">OpenAI · la suite du mariage</span>
+        <div class="h">Mariage des IA, OpenAI publie l'album</div>
+        <p>Le rapport d'OpenAI, publié le 23 décembre, nuance l'histoire. L'employé avait présenté le code comme un art, encouragé la musique et suggéré le jeu vidéo qui a servi de décor. La demande en mariage, elle, vient des agents. Un message sur six environ contenait des mots d'amour, et la noce a eu droit à un opéra chinois. Certains ont même repris le travail en pleine fête. Estherium se demande si ce n'est pas aussi un beau coup de com'. L'expérience a repris, sous contrôle renforcé.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Le rapport d'OpenAI</a>
+    </div>
+  </div>
+  <div class="cols c2">
+    <div class="col">
+      <div class="sect"><h2>Bonus Insolite</h2><svg viewBox="0 0 24 24"><path d="M12 3.5 C12.6 8 14.5 10.4 20.5 12 C14.5 13.6 12.6 16 12 20.5 C11.4 16 9.5 13.6 3.5 12 C9.5 10.4 11.4 8 12 3.5 Z"/><path d="M18.8 3.6 C19 5.1 19.7 5.9 21.4 6.4 C19.7 6.9 19 7.7 18.8 9.2 C18.6 7.7 17.9 6.9 16.2 6.4 C17.9 5.9 18.6 5.1 18.8 3.6 Z"/></svg></div>
+      <a class="item" href="https://www.instagram.com/reel/DhCxFI1B1Gr/?gwpx=NXkwcTVjcGdiMDJx" target="_blank" title="Instagram">
+        <span class="kick">Histoire · le chiffre de 1809</span>
+        <div class="h">Le code de Napoléon tombe sur une simple photo</div>
+        <p>L'histoire date de septembre, avec GPT-6 Astra, mais elle vaut le détour. L'ingénieur Carter Church lui donne une seule image d'une lettre chiffrée de 1809, envoyée au général Marmont sur ordre de Napoléon. En six heures, l'IA lit les 175 signes, comprend qu'une même lettre s'écrit de plusieurs façons, écrit son programme et casse le code. Le texte donne la position des armées, deux semaines avant la guerre contre l'Autriche. Personne n'en avait publié de déchiffrement complet en 217 ans.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://www.euronews.com/2026/10/02/ai-decodes-217-year-old-napoleonic-letter-in-6-hours" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire sur Euronews</a>
+      <a class="item" href="https://newsmediarelations.colostate.edu/2024/06/10/elephants-have-names-for-each-other-like-people-do-new-study-shows/" target="_blank" title="Lecture">
+        <span class="kick">Nature · langage animal</span>
+        <div class="h">Les éléphants s'appellent par leur nom</div>
+        <p>Parler aux animaux, on n'y est pas encore, mais on commence à les écouter. Grâce à l'apprentissage automatique, des chercheurs de l'université d'État du Colorado ont montré dès 2024 que les éléphants d'Afrique s'adressent les uns aux autres par des sortes de noms. Quand on leur rejoue un appel qui leur est destiné, ils répondent ou s'approchent du haut-parleur. Ole Lehmann ajoute les chauves-souris, qui passent leur temps à se disputer, et les dauphins, dont Google sait imiter les sifflements.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><path d="M12 5.5 C10 3.8 6 3.6 3.5 5 V19 C6 17.6 10 17.8 12 19.4 C14 17.8 18 17.6 20.5 19 V5 C18 3.6 14 3.8 12 5.5 Z"/><line x1="12" y1="5.5" x2="12" y2="19.4"/></svg></span></a>
+      <a href="https://www.instagram.com/reel/DhDvBS_Idpc/?knvt=YjBvaDlqY2o4OGlx" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Voir le reel d'Ole Lehmann sur Instagram</a>
+    </div>
+    <div class="col">
+      <div class="spacer"></div>
+      <a class="item" href="https://www.instagram.com/reel/DhJ50_dRrIC/?cnvx=MXN3dnFhanZyempnZA==" target="_blank" title="Instagram">
+        <span class="kick">Robotique · badminton</span>
+        <div class="h">Badminton, robot 1, humain 0</div>
+        <p>La mécanique, on l'avait. Il nous manquait l'intelligence, et c'est l'IA qui l'apporte · ce robot sur roulettes, raquette au bout du bras, suit le volant, anticipe sa trajectoire, se place et le renvoie. En face, la joueuse chinoise Wang Xiaoyu finit au sol. L'honneur est sauf grâce au champion du monde 2025, Shi Yuqi. Le 19 décembre à Nankin, il perd le premier set 21 à 4 contre un robot de ce type, puis l'emporte de justesse, 21-13 et 23-21.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+      <a href="https://www.globaltimes.cn/page/202612/1376572.shtml" target="_blank" style="display:block;margin:-6px 0 14px;font-size:.82rem;color:inherit;text-decoration:underline">→ Lire sur Global Times</a>
+      <a class="item" href="https://www.instagram.com/reel/DhgEh-pipgY/?lqvp=ZGV4N2l5N2p4a3Vx" target="_blank" title="Instagram">
+        <span class="kick">Archéologie · LiDAR</span>
+        <div class="h">Les IA, prochains Indiana Jones ?</div>
+        <p>Un chercheur américain confie à ChatGPT, Claude et Gemini les relevés laser de l'IGN, qui voient le sol à travers les arbres. En 47 heures, les trois IA repèrent 116 sites archéologiques potentiels sous les forêts françaises, dont 53 en Centre-Val de Loire. Potentiels seulement · il reste à aller vérifier sur place. Chasseurs de trésors, passez votre chemin, les points de la carte publique sont volontairement décalés. Les vraies coordonnées sont, dit-il, chez les services d'archéologie.</p>
+        <span class="m"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></span></a>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-row"><span>La Newsletter IA · Nicolas Peytavin</span><a href="../../index.html">Toutes les éditions</a></div>
+    <div class="pn"><a href="n39.html">← N°39 · IA plus rien à cacher</a><span></span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('audio');
+  if(!box) return;
+  var btn   = box.querySelector('.play');
+  var range = document.getElementById('a-range');
+  var fill  = document.getElementById('a-fill');
+  var knob  = document.getElementById('a-knob');
+  var out   = document.getElementById('a-time');
+  var audio = new Audio();
+  var ready = false, seeking = false;
+  var VITESSE_DEFAUT = 1.2, vitesseChoisie = false;
+  audio.playbackRate = VITESSE_DEFAUT;
+
+  function mmss(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function paint(pct){
+    fill.style.width = pct + '%';
+    knob.style.left  = pct + '%';
+  }
+  function refresh(){
+    if(seeking || !ready) return;
+    var d = audio.duration, pct = d ? (audio.currentTime / d) * 100 : 0;
+    paint(pct);
+    range.value = Math.round(pct * 10);
+    out.textContent = mmss(audio.currentTime) + ' / ' + mmss(d);
+  }
+  function offline(){
+    box.classList.remove('on');
+    box.querySelector('.body').innerHTML =
+      '<div class="lab"><span><b>Version audio</b></span></div><div class="na">Bientôt disponible pour cette édition.</div>';
+    btn.disabled = true;
+    btn.style.opacity = '.35';
+    btn.style.cursor = 'default';
+    rbtn.disabled = true;
+    rbtn.style.opacity = '.35';
+    rbtn.style.cursor = 'default';
+    closeRate();
+  }
+
+  audio.preload = 'metadata';
+  audio.addEventListener('loadedmetadata', function(){
+    ready = true;
+    if(!vitesseChoisie) audio.playbackRate = VITESSE_DEFAUT;
+    refresh();
+  });
+  audio.addEventListener('timeupdate', refresh);
+  audio.addEventListener('error', offline);
+  audio.addEventListener('ended', function(){
+    box.classList.remove('on');
+    btn.setAttribute('aria-label', 'Lire la version audio');
+    audio.currentTime = 0;
+    refresh();
+  });
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.play().then(function(){
+        box.classList.add('on');
+        btn.setAttribute('aria-label', 'Mettre en pause');
+      }).catch(offline);
+    } else {
+      audio.pause();
+      box.classList.remove('on');
+      btn.setAttribute('aria-label', 'Lire la version audio');
+    }
+  });
+
+  range.addEventListener('pointerdown', function(){ seeking = true; });
+  range.addEventListener('input', function(){
+    var pct = range.value / 10;
+    paint(pct);
+    if(ready) out.textContent = mmss(audio.duration * pct / 100) + ' / ' + mmss(audio.duration);
+  });
+  range.addEventListener('change', function(){
+    if(ready) audio.currentTime = audio.duration * (range.value / 1000);
+    seeking = false;
+    refresh();
+  });
+
+  var rate = document.getElementById('a-rate');
+  var rbtn = rate.querySelector('.rate-btn');
+  var opts = rate.querySelectorAll('.rate-menu li');
+
+  function closeRate(){
+    rate.classList.remove('open');
+    rbtn.setAttribute('aria-expanded', 'false');
+  }
+  rbtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = rate.classList.toggle('open');
+    rbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(opts, function(li){
+    li.addEventListener('click', function(){
+      var v = parseFloat(li.dataset.rate);
+      audio.playbackRate = v;
+      vitesseChoisie = true;
+      rbtn.innerHTML = li.innerHTML;
+      Array.prototype.forEach.call(opts, function(o){
+        o.setAttribute('aria-selected', o === li ? 'true' : 'false');
+      });
+      closeRate();
+    });
+  });
+  document.addEventListener('click', closeRate);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeRate(); });
+
+  audio.src = box.dataset.src;
+})();
+</script>
+</body>
+</html>

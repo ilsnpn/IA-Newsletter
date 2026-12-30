@@ -13,7 +13,7 @@ liens. Elles ne se remplacent pas, elles se complètent.
 
 | | Mode journal | Mode vidéo |
 |---|---|---|
-| Fichier | `editions/nXX.html` | `editions/nXX_video.html` |
+| Fichier | `editions/AAAA/nXXold.html` | `editions/AAAA/nXX.html` |
 | Gabarit | `editions/n00.html` | `editions/n00_video.html` |
 | Lecture | tout est visible, on parcourt et on fait défiler | une brève à la fois, on navigue |
 | Vidéos | des liens sortants avec une icône de source | des lecteurs jouables dans la page |
@@ -21,6 +21,15 @@ liens. Elles ne se remplacent pas, elles se complètent.
 
 **Le mode vidéo est la présentation par défaut**, celle qu'on partage. Le mode
 journal reste accessible d'un clic pour ceux qui préfèrent lire d'une traite.
+
+**Aucune vidéo intégrée dans le mode journal**, même locale : le texte et les
+liens seulement. Les lecteurs sont réservés au mode vidéo.
+
+**Rangement** : chaque édition va dans le dossier de son année de parution,
+`editions/2026/`, `editions/2027/`, etc. Depuis ces dossiers, les fichiers
+communs sont deux niveaux plus haut (`../../style.css`, `../../audio/nXX.mp3`),
+et un lien vers une édition d'une autre année passe par son dossier
+(`../2026/n40.html`).
 
 ### La bascule
 Un bouton en haut à droite, face au lien « Toutes les éditions », fait passer
@@ -216,7 +225,7 @@ Propres au mode vidéo :
 
 1. Rédiger le contenu à partir des notes, en respectant les règles ci-dessus.
 2. **Tester chaque lien vidéo** selon la méthode du § 3 et noter son cas.
-3. Copier `editions/n00_video.html` en `editions/nXX_video.html`. Le gabarit
+3. Copier `editions/n00_video.html` en `editions/AAAA/nXX.html`. Le gabarit
    contient un exemple commenté de chacun des cinq cas.
 4. Adapter : titre, barre d'édition, `data-src` de l'audio, lien du bouton
    « Mode journal », fiches.

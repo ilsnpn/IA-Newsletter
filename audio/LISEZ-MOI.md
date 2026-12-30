@@ -12,7 +12,7 @@ audio/n29.mp3  ← version audio de l'édition N°29 (1 min 57)
 audio/n00.mp3  ← fichier de démonstration du gabarit (42 s, bip de test)
 ```
 
-Même numérotation que les pages : `editions/n27.html` écoute `audio/n27.mp3`.
+Même numérotation que les pages : `editions/2026/n27.html` écoute `audio/n27.mp3`.
 Pas de zéro devant, pas d'espace, pas d'accent dans le nom.
 
 ## Format recommandé
